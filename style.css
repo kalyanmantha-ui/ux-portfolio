@@ -282,3 +282,14 @@ a{color:inherit}
 .nextc b{display:block;font:400 clamp(30px,5vw,68px)/1.05 var(--serif);letter-spacing:-.03em}
 .nextc i{font-style:normal;color:var(--red)}
 .case>.in>.ch:first-child,.case>.in{padding-top:0}
+
+.swipe{display:none;color:var(--mute);margin:18px 0 -8px}
+@media (max-width:1100px){
+ .stage:not(.col){flex-wrap:wrap;overflow-x:visible}
+ .stage:not(.col)>.notes{flex:1 1 100%;margin-top:6px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;align-self:stretch!important}
+}
+@media (max-width:640px){
+ .swipe{display:block}
+ .stage:not(.col){flex-wrap:nowrap;overflow-x:auto}
+ .stage:not(.col)>.notes{flex:0 0 min(340px,80vw);margin-top:0;grid-template-columns:1fr!important}
+}

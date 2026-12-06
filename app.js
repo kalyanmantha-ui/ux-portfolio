@@ -129,7 +129,7 @@ const H=c=>`<section class="case ${c.dk?'dk':''}" id="${c.id}"><div class="in">
 <div class="ch"><div><div class="no" aria-hidden="true">${c.no}</div><h2>${c.title}</h2></div><div><p>${c.dek}</p><div class="meta mono"><span><b>Domain</b> ${c.domain}</span><span><b>Focus</b> ${c.focus}</span></div></div></div>
 <div class="tl"><div><h6>The problem</h6><p>${c.problem}</p></div><div><h6>My role</h6><p>${c.role}</p></div><div><h6>The impact</h6><div class="big">${c.impact.map(i=>`<div><b>${i[0]}</b><small>${i[1]}</small></div>`).join('')}</div></div></div>
 <div class="acts"><a class="btn" href="${c.proto}" target="_blank" rel="noopener">Try the prototype ↗</a><a class="btn o" href="${c.fig}" target="_blank" rel="noopener">View the Figma file ↗</a></div>
-<div class="stage ${c.tab?'col':''}">${c.devs.map(d=>d==='A'?arrow:dev(Object.assign({tab:c.tab},d))).join('')}
+<p class="swipe mono">Swipe sideways to see the whole screen →</p><div class="stage ${c.tab?'col':''}">${c.devs.map(d=>d==='A'?arrow:dev(Object.assign({tab:c.tab},d))).join('')}
 ${c.tab?'':`<ol class="notes" style="align-self:center;min-width:min(320px,80vw);grid-template-columns:1fr">${c.notes.map(n=>`<li><b>${n[0]}</b>${n[1]}</li>`).join('')}</ol>`}</div>
 ${c.tab?`<ol class="notes" style="margin:0 0 10px">${c.notes.map(n=>`<li><b>${n[0]}</b>${n[1]}</li>`).join('')}</ol>`:''}
 <div class="sec"><h3>01<b>Context</b></h3><div><p class="lead">${c.context}</p></div></div>
@@ -143,4 +143,6 @@ if(box&&pg&&pg!=='home'){const i=C.findIndex(c=>c.id===pg),c=C[i],n=C[(i+1)%C.le
 box.innerHTML='<a class="back" href="index.html#work" style="margin-left:clamp(18px,4vw,56px)">← All case studies</a>'+H(c)+'<a class="nextc" href="case-'+parseInt(n.no)+'.html"><small>Next case · '+n.no+' of 04</small><b>'+n.title+' <i>→</i></b></a>';
 document.title='Case '+c.no+' · '+c.title+' — Kalyan Mantha';}
 document.querySelectorAll('[data-screen]').forEach(el=>{el.innerHTML=S[el.dataset.screen]();});
+const fit=()=>{document.querySelectorAll('.stage.col .dev.tab').forEach(d=>{if(!d.dataset.s0)d.dataset.s0=getComputedStyle(d).getPropertyValue('--s').trim();const avail=d.closest('.stage').clientWidth-24;d.style.setProperty('--s',Math.min(parseFloat(d.dataset.s0),avail/1280).toFixed(3));});};
+fit();addEventListener('resize',fit);
 })();
