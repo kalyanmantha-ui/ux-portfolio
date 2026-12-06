@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalyan Mantha — Software Engineer · UX Case Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Design plan: a design review done in red pen on newsprint. Paper + ink + one redline colour. */
+:root{--paper:#E8E2D5;--paper2:#DDD6C6;--ink:#16130F;--red:#E4361A;--mute:#6A6458;--line:rgba(22,19,15,.2);--serif:"Young Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:hidden}
+a{color:inherit}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,56px);background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .mk{font:400 22px var(--serif);text-decoration:none;letter-spacing:-.02em}
+.bar .mk i{color:var(--red);font-style:normal}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+.bar nav a{text-decoration:none;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--red)}
+.bar .st{display:flex;align-items:center;gap:8px}
+.bar .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media (max-width:760px){.bar .st{display:none}}
+@media (max-width:420px){.bar nav a:nth-child(2){display:none}}
+</style>
+<header class="bar">
+  <a class="mk" href="#top">Kalyan <i>M.</i></a>
+  <nav><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <span class="st mono">Open to roles</span>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:clamp(40px,7vw,96px) clamp(18px,4vw,56px) clamp(48px,6vw,88px);align-items:center;max-width:1440px;margin:auto}
+.hero .tag{color:var(--mute);margin-bottom:28px;display:flex;gap:14px;flex-wrap:wrap}
+.hero h1{font:400 clamp(44px,8.2vw,128px)/.94 var(--serif);letter-spacing:-.035em}
+.hero h1 .pen{position:relative;display:inline-block;white-space:nowrap}
+.hero h1 .pen svg{position:absolute;left:-4%;bottom:-.16em;width:108%;height:.34em;overflow:visible}
+.pen path{stroke:var(--red);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .5s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero p.lede{margin-top:34px;max-width:36em;font-size:clamp(17px,1.5vw,21px);color:#2b2620}
+.hero .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;background:var(--ink);color:var(--paper);text-decoration:none;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:transform .2s,background .2s}
+.btn:hover{background:var(--red);transform:translate(-2px,-2px)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+.hv{position:relative;justify-self:center;padding:24px 10px 40px}
+.hv .note{position:absolute;right:-6px;bottom:-12px;max-width:190px;color:var(--red);font:500 13px/1.35 var(--mono);transform:rotate(-4deg);text-transform:uppercase;letter-spacing:.04em}
+.hv .circ{position:absolute;pointer-events:none;overflow:visible}
+.hv .circ path{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.2s 1.2s ease-out forwards;stroke-width:4}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hv{justify-self:start;margin-top:8px}}
+</style>
+<main id="top">
+<section class="hero">
+  <div>
+    <div class="tag mono"><span>Software Engineer</span><span>/</span><span>UX case studies</span><span>/</span><span>2026</span></div>
+    <h1>I fix the screen where people <span class="pen">give up.<svg viewBox="0 0 400 40" preserveAspectRatio="none"><path class="pen" d="M4 24 C60 8,120 34,190 20 S330 10,396 22" pathLength="420"/></svg></span></h1>
+    <p class="lede">Four case studies, one habit: find the exact moment a person stalls, mark it, test a fix with real users, and keep the version that survives. I write React and TypeScript for a living, so every design here is something I could also build.</p>
+    <div class="cta"><a class="btn" href="#work">See the four cases ↓</a><a class="btn o" href="#contact">Say hello</a></div>
+  </div>
+  <div class="hv">
+    <div class="dev" style="--w:390;--h:844;--s:.7"><div class="scr" data-screen="c1new"></div></div>
+    <svg class="circ" style="left:2%;bottom:9.5%;width:96%;height:11%" viewBox="0 0 300 80"><path d="M150 6 C250 4,292 22,288 42 C284 66,200 76,140 74 C60 72,8 62,12 38 C16 14,90 4,170 8" fill="none" stroke="#E4361A" stroke-linecap="round" pathLength="700"/></svg>
+    <div class="note">one clear next step. no dead ends.</div>
+  </div>
+</section>
+
+<style>
+.idx{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);max-width:1440px;margin:0 auto}
+.idx a{display:grid;grid-template-columns:70px minmax(0,1.4fr) minmax(0,1fr) 40px;gap:20px;align-items:baseline;padding:22px clamp(18px,4vw,56px);text-decoration:none;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.idx a:last-child{border-bottom:0}
+.idx a:hover{background:var(--ink);color:var(--paper);padding-left:calc(clamp(18px,4vw,56px) + 14px)}
+.idx b{font:400 clamp(22px,3vw,40px)/1.1 var(--serif);letter-spacing:-.02em}
+.idx span.m{color:var(--mute)}
+.idx a:hover span.m{color:#b9b2a2}
+.idx i{font-style:normal;color:var(--red);font:500 20px var(--mono);text-align:right}
+@media (max-width:760px){.idx a{grid-template-columns:44px 1fr 24px}.idx span.m:not(.n){display:none}}
+</style>
+<section id="work" class="idx" aria-label="Case study index">
+  <a href="#c1"><span class="mono n">01</span><b>Clinic appointment booking</b><span class="mono m">Mobile · Healthcare</span><i>↓</i></a>
+  <a href="#c2"><span class="mono n">02</span><b>Inventory alert dashboard</b><span class="mono m">Tablet · B2B operations</span><i>↓</i></a>
+  <a href="#c3"><span class="mono n">03</span><b>Group expense splitting</b><span class="mono m">Mobile · Fintech</span><i>↓</i></a>
+  <a href="#c4"><span class="mono n">04</span><b>Investor onboarding</b><span class="mono m">Mobile · Wealthtech</span><i>↓</i></a>
+</section>
+
+<style>
+.case{padding:clamp(48px,6vw,88px) clamp(18px,4vw,56px);max-width:1440px;margin:auto;scroll-margin-top:50px}
+.case.dk{max-width:none;background:var(--ink);color:var(--paper);--line:rgba(232,226,213,.22);--mute:#a79f8d}
+.case.dk .in{max-width:1440px;margin:auto}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+.ch .no{font:400 clamp(90px,16vw,240px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--ink);letter-spacing:-.05em}
+.dk .ch .no{-webkit-text-stroke-color:var(--paper)}
+.ch h2{font:400 clamp(34px,5vw,72px)/1 var(--serif);letter-spacing:-.03em;margin-top:18px}
+.ch p{font-size:clamp(17px,1.4vw,20px);max-width:34em}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute)}
+.meta b{color:inherit;font-weight:500}
+.stage{display:flex;gap:clamp(20px,3vw,48px);align-items:flex-end;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 8px 22px;margin:0 -8px;-webkit-overflow-scrolling:touch}
+.stage>*{scroll-snap-align:start;min-width:0;flex:none}
+.stage .lab{display:block;margin-bottom:12px}
+.stage .lab em{font-style:normal;color:var(--red)}
+.stage.col{flex-direction:column;align-items:flex-start}.stage.col .arrow{transform:rotate(90deg);margin:6px 0 6px 40px;width:60px}
+.arrow{align-self:center;width:clamp(40px,6vw,90px);color:var(--red)}
+.arrow svg{width:100%;overflow:visible}
+.dev{position:relative;flex:none;width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px);border-radius:calc(44px*var(--s));box-shadow:0 0 0 calc(7px*var(--s)) #16130F,0 24px 40px -18px rgba(22,19,15,.55)}
+.dk .dev{box-shadow:0 0 0 calc(7px*var(--s)) #3b362d,0 24px 50px -18px #000}
+.dev.tab{border-radius:calc(22px*var(--s))}
+.dev .scr{position:absolute;left:0;top:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);transform:scale(var(--s));transform-origin:0 0;overflow:hidden;border-radius:44px}
+.dev.tab .scr{border-radius:22px}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--red);color:#fff;font:500 12px/26px var(--mono);text-align:center;box-shadow:0 0 0 5px rgba(228,54,26,.22);z-index:3}
+.notes{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 36px;margin:30px 0 0;padding:0;counter-reset:n}
+.notes li{position:relative;padding-left:40px;font-size:15.5px;line-height:1.5;counter-increment:n}
+.notes li::before{content:counter(n);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:500 12px/26px var(--mono);text-align:center}
+.notes li b{display:block;font-weight:700}
+.tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,64px);border:1.5px solid currentColor}
+.tf>div{padding:22px 24px;border-right:1px solid var(--line)}
+.tf>div:last-child{border-right:0;background:var(--red);color:#fff}
+.tf h6{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;opacity:.75}
+.tf p{font-size:16px;line-height:1.5}
+.sg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.sg i{display:block;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sg span{margin-left:8px;color:var(--mute)}
+@media (max-width:900px){.ch{grid-template-columns:1fr}.tf{grid-template-columns:1fr}.tf>div{border-right:0;border-bottom:1px solid var(--line)}.tf>div:last-child{border-bottom:0}}
+@media (max-width:640px){.stage{--sm:1}.stage .dev{--s:.62!important}.stage .dev.tab{--s:.42!important}}
+</style>
+
+<!-- ============ CASE 01 ============ -->
+<section class="case" id="c1">
+  <div class="ch">
+    <div><div class="no" aria-hidden="true">01</div><h2>Booking a doctor shouldn’t feel like filing taxes</h2></div>
+    <div><p>The old flow asked for everything up front, including insurance numbers people didn’t have on them, and then sent them back to start over. I rebuilt it as three short steps where the next move is always obvious.</p>
+    <div class="meta mono"><span><b>Platform</b> iOS / Android</span><span><b>Role</b> UX + UI</span><span><b>Tool</b> Figma</span></div></div>
+  </div>
+  <div class="stage">
+    <div><span class="lab mono">Before</span><div class="dev" style="--w:390;--h:844;--s:.62"><div class="scr" data-screen="c1old"></div></div></div>
+    <div class="arrow"><svg viewBox="0 0 90 30"><path d="M2 16 C24 6,50 24,84 14 M70 4 L86 14 L72 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><span class="lab mono">After <em>— marked up</em></span>
+      <div class="dev" style="--w:390;--h:844;--s:.62"><div class="scr" data-screen="c1new"></div>
+        <span class="pin" style="left:36%;top:19.5%">1</span><span class="pin" style="left:96%;top:49%">2</span><span class="pin" style="left:48%;top:61%">3</span><span class="pin" style="left:95%;top:91.5%">4</span>
+      </div></div>
+    <ol class="notes" style="align-self:center;min-width:min(320px,80vw);grid-template-columns:1fr">
+      <li><b>Reason as chips, not a dropdown.</b>One tap per symptom, with a “Not sure” way out.</li>
+      <li><b>Days and times together.</b>No separate calendar step to open and close.</li>
+      <li><b>Only real openings.</b>Slots you can’t book simply aren’t shown.</li>
+      <li><b>The button says what happens.</b>“Continue with 2:30 PM” confirms your choice as you go.</li>
+    </ol>
+  </div>
+  <div class="tf">
+    <div><h6>Test v1</h6><p>The option to skip insurance was hidden, so people stalled or abandoned at the insurance step.</p></div>
+    <div><h6>What I changed</h6><p>A visible “Add insurance at clinic / pay out-of-pocket” button, plus a short hold on the chosen slot so it can’t vanish mid-form.</p></div>
+    <div><h6>Why it works</h6><p>Nobody is blocked by something they don’t have. The slot stays theirs while they finish.</p></div>
+  </div>
+  <div class="sg"><i style="background:#3347D1"></i><i style="background:#E8EBFA"></i><i style="background:#F4F5FB"></i><i style="background:#16130F"></i><span class="mono">Sample brand: Harbor Family Clinic · Inter + Plus Jakarta Sans · 8-pt grid · 56 px tap targets</span></div>
+</section>
+
+<!-- ============ CASE 02 ============ -->
+<section class="case dk" id="c2"><div class="in">
+  <div class="ch">
+    <div><div class="no" aria-hidden="true">02</div><h2>One screen that says what to do first</h2></div>
+    <div><p>A warehouse manager on a tablet was buried under hundreds of identical alerts. I sorted them into three tiers so the one stock-out that matters can’t hide behind forty routine notices.</p>
+    <div class="meta mono"><span><b>Platform</b> Tablet, B2B</span><span><b>Role</b> UX + UI</span><span><b>Tool</b> Figma</span></div></div>
+  </div>
+  <div class="stage col">
+    <div><span class="lab mono">Before</span><div class="dev tab" style="--w:1280;--h:800;--s:.5"><div class="scr" data-screen="c2old"></div></div></div>
+    <div class="arrow"><svg viewBox="0 0 90 30"><path d="M2 16 C24 6,50 24,84 14 M70 4 L86 14 L72 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><span class="lab mono">After <em>— marked up</em></span>
+      <div class="dev tab" style="--w:1280;--h:800;--s:.95"><div class="scr" data-screen="c2new"></div>
+        <span class="pin" style="left:50%;top:14%">1</span><span class="pin" style="left:97%;top:52%">2</span><span class="pin" style="left:17%;top:13%">3</span><span class="pin" style="left:96%;top:92%">4</span>
+      </div></div>
+  </div>
+  <ol class="notes" style="margin-top:6px">
+    <li><b>Critical stands alone.</b>Big card, plain words, two actions.</li>
+    <li><b>Warnings are a calm list.</b>Scannable rows, and you can triage in batches with a thumb-reach action bar.</li>
+    <li><b>Severity never relies on colour.</b>Every level has an icon and a label too.</li>
+    <li><b>Noise moves to a drawer.</b>System activity is one tap away, not in your face.</li>
+  </ol>
+  <div class="tf">
+    <div><h6>Test v1</h6><p>Severity was shown by colour alone, which fails for colour-blind users and in glare on a warehouse floor.</p></div>
+    <div><h6>What I changed</h6><p>Added an icon and a word to every level, and checked contrast so text stays readable on every background.</p></div>
+    <div><h6>Why it works</h6><p>The screen reads the same in a photocopy as it does in colour.</p></div>
+  </div>
+  <div class="sg"><i style="background:#0F2747"></i><i style="background:#D62F2F"></i><i style="background:#E7A211"></i><i style="background:#5B7DB8"></i><span class="mono">Sample brand: StockWatch · Inter · severity = colour + icon + label</span></div>
+</div></section>
+
+<!-- ============ CASE 03 ============ -->
+<section class="case" id="c3">
+  <div class="ch">
+    <div><div class="no" aria-hidden="true">03</div><h2>Splitting a dinner bill without a spreadsheet</h2></div>
+    <div><p>Group bills end in awkward math. You scan the receipt, tap who had what, and tax and tip are shared fairly on their own. Everyone sees exactly what they owe, and why.</p>
+    <div class="meta mono"><span><b>Platform</b> Mobile, fintech</span><span><b>Role</b> UX + UI</span><span><b>Tool</b> Figma</span></div></div>
+  </div>
+  <div class="stage">
+    <div><span class="lab mono">Assign</span>
+      <div class="dev" style="--w:390;--h:844;--s:.62"><div class="scr" data-screen="c3a"></div><span class="pin" style="left:19%;top:56.5%">1</span><span class="pin" style="left:95%;top:91.5%">2</span></div></div>
+    <div class="arrow"><svg viewBox="0 0 90 30"><path d="M2 16 C24 6,50 24,84 14 M70 4 L86 14 L72 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><span class="lab mono">Summary <em>— marked up</em></span>
+      <div class="dev" style="--w:390;--h:844;--s:.62"><div class="scr" data-screen="c3b"></div><span class="pin" style="left:95%;top:14%">3</span><span class="pin" style="left:3%;top:46%">4</span></div></div>
+    <ol class="notes" style="align-self:center;min-width:min(320px,80vw);grid-template-columns:1fr">
+      <li><b>Tap a person to claim an item.</b>Shared plates just get two names.</li>
+      <li><b>Tax and tip follow the food.</b>Split by what each person ordered, not evenly.</li>
+      <li><b>One total, shown plainly.</b>Subtotal, tax and tip add up in view.</li>
+      <li><b>Each person’s share, itemised.</b>Maya $17.21, Dev $28.69, Sam $27.40, Lee $33.47 &mdash; they add up to $106.77.</li>
+    </ol>
+  </div>
+  <div class="tf">
+    <div><h6>Test v1</h6><p>I tested two layouts for assigning items. People hesitated whenever the screen made them guess what tapping would do.</p></div>
+    <div><h6>What I changed</h6><p>Every control now shows its result before you commit, and empty and loading states say what’s happening.</p></div>
+    <div><h6>Why it works</h6><p>You can check the math at a glance, so nobody has to trust it blindly.</p></div>
+  </div>
+  <div class="sg"><i style="background:#F2573C"></i><i style="background:#2A1E5C"></i><i style="background:#FFE4DC"></i><i style="background:#16130F"></i><span class="mono">Sample brand · Inter · avatars + amounts always paired · 48 px minimum targets</span></div>
+</section>
+
+<!-- ============ CASE 04 ============ -->
+<section class="case dk" id="c4"><div class="in">
+  <div class="ch">
+    <div><div class="no" aria-hidden="true">04</div><h2>Starting with goals, not account types</h2></div>
+    <div><p>New investors were asked to pick products they didn’t understand. I flipped the first step to what they’re saving for, and turned the risk question into a slider anyone can answer in words.</p>
+    <div class="meta mono"><span><b>Platform</b> Mobile, wealthtech</span><span><b>Role</b> UX + UI</span><span><b>Tool</b> Figma</span></div></div>
+  </div>
+  <div class="stage">
+    <div><span class="lab mono">Step 1 — Goals</span>
+      <div class="dev" style="--w:390;--h:844;--s:.62"><div class="scr" data-screen="c4a"></div><span class="pin" style="left:3%;top:26%">1</span><span class="pin" style="left:42%;top:60%">2</span></div></div>
+    <div class="arrow"><svg viewBox="0 0 90 30"><path d="M2 16 C24 6,50 24,84 14 M70 4 L86 14 L72 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><span class="lab mono">Step 2 — Risk <em>— marked up</em></span>
+      <div class="dev" style="--w:390;--h:844;--s:.62"><div class="scr" data-screen="c4b"></div><span class="pin" style="left:97%;top:28.5%">3</span><span class="pin" style="left:97%;top:50%">4</span></div></div>
+    <ol class="notes" style="align-self:center;min-width:min(320px,80vw);grid-template-columns:1fr">
+      <li><b>Goals as big cards.</b>One tap, plain names, and a “Most popular” hint for the unsure.</li>
+      <li><b>“How this works” on demand.</b>An explanation is there if you want it, out of the way if you don’t.</li>
+      <li><b>Risk as a slider.</b>Words at both ends, “Steadier” and “Bolder”, instead of jargon.</li>
+      <li><b>A reassurance banner.</b>“You can change this anytime” removes the fear of getting it wrong.</li>
+    </ol>
+  </div>
+  <div class="tf">
+    <div><h6>Test v1</h6><p>The first slider didn’t make clear which end meant what, so people weren’t sure what they were choosing.</p></div>
+    <div><h6>What I changed</h6><p>Named both ends in words and added the reassurance line right under the control.</p></div>
+    <div><h6>Why it works</h6><p>It asks one question in everyday language and promises the answer isn’t permanent.</p></div>
+  </div>
+  <div class="sg"><i style="background:#0E2240"></i><i style="background:#D9A441"></i><i style="background:#EAF0FA"></i><i style="background:#F6F1E4"></i><span class="mono">Sample brand · Inter · navy + gold · 56 px tap targets</span></div>
+</div></section>
+
+<style>
+.pr{max-width:1440px;margin:auto;padding:clamp(56px,8vw,110px) clamp(18px,4vw,56px);scroll-margin-top:50px}
+.pr h2{font:400 clamp(34px,5vw,72px)/1 var(--serif);letter-spacing:-.03em;max-width:12em;margin-bottom:clamp(30px,4vw,56px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.steps div{padding:22px 22px 26px 0;border-right:1px solid var(--line);margin-right:22px}
+.steps div:last-child{border-right:0;margin-right:0}
+.steps b{display:block;font:400 clamp(24px,2.6vw,36px)/1.1 var(--serif);margin:10px 0 10px;letter-spacing:-.02em}
+.steps p{font-size:15.5px;color:#3a352c}
+.steps .red{color:var(--red)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(2){border-right:0;margin-right:0}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.steps div{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="pr" id="process">
+  <div class="mono" style="color:var(--mute);margin-bottom:14px">How I work</div>
+  <h2>Every case ships a failed first version</h2>
+  <div class="steps">
+    <div><span class="mono red">01</span><b>Find</b><p>Walk the old flow and mark the exact step where people stall.</p></div>
+    <div><span class="mono red">02</span><b>Mark</b><p>Number each problem on the screen so the fix has a target.</p></div>
+    <div><span class="mono red">03</span><b>Test</b><p>Put version one in front of people. It usually breaks somewhere I didn’t expect.</p></div>
+    <div><span class="mono red">04</span><b>Fix</b><p>Change one thing, test again, and keep what survives.</p></div>
+  </div>
+</section>
+
+<style>
+.ab{background:var(--paper2);border-top:1.5px solid var(--ink)}
+.ab .in{max-width:1440px;margin:auto;padding:clamp(56px,8vw,110px) clamp(18px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,6vw,96px);scroll-margin-top:50px}
+.ab h2{font:400 clamp(34px,5vw,72px)/1 var(--serif);letter-spacing:-.03em}
+.ab p{font-size:clamp(17px,1.4vw,20px);margin-bottom:18px;max-width:34em}
+.ab ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.ab li{padding:7px 12px;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:2px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:860px){.ab .in{grid-template-columns:1fr}}
+</style>
+<section class="ab" id="about"><div class="in">
+  <div><div class="mono" style="color:var(--mute);margin-bottom:14px">About</div><h2>An engineer who can’t leave a bad screen alone</h2></div>
+  <div>
+    <p>I’m Kalyan, a software engineer in the Bay Area. By day I build React and TypeScript interfaces; I hold a Google UX Design certificate and an MS in Computer Science from Georgia State University.</p>
+    <p>That mix is the point. I design the flow, test it, and then I can build it too, which means fewer things get lost between a mockup and a shipped screen.</p>
+    <ul><li>React</li><li>TypeScript</li><li>Figma</li><li>User testing</li><li>Accessibility</li><li>Design systems</li></ul>
+  </div>
+</div></section>
+
+<style>
+.ct{background:var(--ink);color:var(--paper);padding:clamp(60px,9vw,130px) clamp(18px,4vw,56px) 40px;scroll-margin-top:50px}
+.ct .in{max-width:1440px;margin:auto}
+.ct h2{font:400 clamp(44px,9vw,140px)/.95 var(--serif);letter-spacing:-.04em}
+.ct h2 span{color:var(--red)}
+.ct .links{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px}
+.ct .links a{font:400 clamp(18px,2.2vw,28px) var(--sans);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:3px;word-break:break-all}
+.ct .links a:hover{color:var(--red)}
+.ct .fine{margin-top:80px;padding-top:20px;border-top:1px solid rgba(232,226,213,.22);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#a79f8d}
+</style>
+<section class="ct" id="contact"><div class="in">
+  <div class="mono" style="color:#a79f8d;margin-bottom:18px">Contact</div>
+  <h2>Have a screen people <span>give up on?</span></h2>
+  <div class="links">
+    <a href="mailto:kalyanmantha1410@gmail.com">kalyanmantha1410@gmail.com</a>
+    <a href="https://www.linkedin.com/in/kalyan-mantha" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/kalyanmantha-ui" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://kalyan-mantha.vercel.app" target="_blank" rel="noopener">Engineering portfolio</a>
+  </div>
+  <div class="fine mono"><span>© 2026 Kalyan Mantha</span><span>Brands, names and amounts in these case studies are sample content.</span></div>
+</div></section>
+</main>
+
+<style>
+/* ===== mock screens (drawn in HTML so they stay sharp) ===== */
+.ph{width:390px;height:844px;background:#F4F5FB;font:400 15px/1.35 Inter,sans-serif;color:#14172B;position:relative;overflow:hidden}
+.ph .sb{display:flex;justify-content:space-between;padding:14px 28px 0;font-weight:600;font-size:15px;height:44px}
+.ph .hd{display:flex;align-items:center;gap:10px;padding:8px 20px;font-size:13px;color:#555C7A;font-weight:500}
+.ph .hd .bk{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9CDE6;display:grid;place-items:center;font-size:20px;color:#14172B;background:#fff}
+.ph .hd em{margin-left:auto;font-style:normal;background:#E1E6FA;color:#3347D1;padding:6px 12px;border-radius:99px;font-weight:600;font-size:12px}
+.ph h4{font:700 28px/1.15 Inter;margin:14px 20px 12px;letter-spacing:-.02em}
+.ph h5{font:600 12px Inter;text-transform:uppercase;letter-spacing:.08em;color:#6B7194;margin:22px 20px 10px}
+.ph .chips{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px}
+.ph .chips span{padding:12px 18px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #C9CDE6;font-weight:600;font-size:15px;min-height:48px;display:flex;align-items:center}
+.ph .chips span.on{background:#3347D1;color:#fff;box-shadow:none}
+.ph .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px}
+.ph .slots span{padding:14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #C9CDE6;font-weight:600;text-align:center;min-height:52px}
+.ph .slots span.on{background:#E1E6FA;box-shadow:inset 0 0 0 2.5px #3347D1;color:#3347D1}
+.ph .ft{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 30px;background:#fff;box-shadow:0 -1px 0 #E3E6F4}
+.ph .ft button,.ph .btn2{display:block;width:100%;border:0;background:#3347D1;color:#fff;font:700 17px Inter;height:56px;border-radius:14px}
+.ph .hold{margin:14px 20px 0;padding:10px 14px;background:#FBE8E2;color:#9A2A12;border-radius:10px;font-size:13px;font-weight:500}
+.ph.old{background:#fff;color:#444}
+.ph.old .oh{background:#7B8794;color:#fff;padding:16px 18px;font-size:17px;font-weight:600}
+.ph.old .of{padding:7px 18px 0}
+.ph.old .of label{display:block;font-size:11px;color:#8a8f98}
+.ph.old .of div{border:1px solid #cfd3d8;height:34px;border-radius:2px;padding:7px 8px;color:#555;font-size:13px;margin-top:2px}
+.ph.old .of.rq label::after{content:" *";color:#c00}
+.ph.old .os{margin:14px 18px;background:#9aa3ad;color:#fff;text-align:center;padding:9px;font-size:13px;border-radius:2px}
+.ph.old .note{margin:8px 18px 0;font-size:10px;color:#9aa;line-height:1.3}
+/* tablet */
+.tb{background:#0F2747;color:#fff;height:72px;display:flex;align-items:center;padding:0 32px;font:700 22px Inter;gap:20px}
+.tb small{font:500 15px Inter;opacity:.7}.tb .sy{margin-left:auto;font:500 15px Inter;opacity:.8}
+.t2{width:1280px;height:800px;background:#EEF1F6;font:400 16px/1.35 Inter,sans-serif;color:#14233B;position:relative;overflow:hidden}
+.t2 .tier{margin:22px 32px 0}
+.t2 h6{font:700 14px Inter;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.t2 .sev{display:inline-flex;gap:6px;align-items:center;padding:5px 11px;border-radius:6px;font:700 13px Inter;color:#fff}
+.t2 .sev.c{background:#D62F2F}.t2 .sev.w{background:#8A5A00;background:#E7A211;color:#2b1d00}
+.t2 .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.t2 .card{background:#fff;border-radius:14px;padding:22px 24px;box-shadow:inset 6px 0 0 #D62F2F,0 1px 3px rgba(0,0,0,.12);display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+.t2 .card b{font:700 24px Inter}.t2 .card .big{font:800 44px/1 Inter;color:#D62F2F;grid-row:1/3;grid-column:2;text-align:right}
+.t2 .card .ac{grid-column:1/3;display:flex;gap:12px;margin-top:10px}
+.t2 .b1{background:#0F2747;color:#fff;padding:0 22px;height:56px;border-radius:10px;font:700 17px Inter;display:grid;place-items:center}
+.t2 .b2{background:#fff;color:#0F2747;padding:0 22px;height:56px;border-radius:10px;font:700 17px Inter;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #0F2747}
+.t2 .row{display:grid;grid-template-columns:150px 1fr 160px 120px;align-items:center;height:64px;background:#fff;border-radius:10px;padding:0 20px;margin-bottom:8px;font-weight:500;box-shadow:inset 5px 0 0 #E7A211}
+.t2 .row b{font-weight:700}.t2 .row em{font-style:normal;color:#5B6B85}
+.t2 .dr{position:absolute;left:32px;right:32px;bottom:20px;height:56px;background:#DDE3EE;border-radius:10px;display:flex;align-items:center;padding:0 20px;font-weight:600;color:#3a4a66}
+.t2.old{background:#fff;color:#333}
+.t2.old .oh{background:#5f6b7a;color:#fff;height:60px;display:flex;align-items:center;padding:0 28px;font:600 20px Inter}
+.t2.old .r{display:grid;grid-template-columns:20px 1fr 110px;align-items:center;gap:14px;height:42px;border-bottom:1px solid #e3e6ea;padding:0 28px;font-size:14px;color:#555}
+.t2.old .r i{width:11px;height:11px;border-radius:50%;background:#aab}
+/* phone: split + invest */
+.ph.c3{background:#fff}
+.ph .it{display:flex;align-items:center;gap:12px;margin:0 20px;padding:12px 0;border-bottom:1px solid #EEE;font-weight:600}
+.ph .it .pr2{margin-left:auto;font-weight:700}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:700 12px Inter;margin-left:-6px;box-shadow:0 0 0 2px #fff}
+.av.m{background:#F2573C}.av.d{background:#2A1E5C}.av.s{background:#E39A1D}.av.l{background:#2C8F7B}
+.ph .who{display:flex;padding:0 6px 0 6px;margin-left:auto}
+.ph .tot{margin:16px 20px;padding:18px;border-radius:16px;background:#2A1E5C;color:#fff}
+.ph .tot small{opacity:.75;font-weight:500}.ph .tot b{display:block;font:800 40px/1.1 Inter}
+.ph .pp{display:flex;align-items:center;gap:12px;margin:0 20px 10px;padding:14px 16px;border-radius:14px;background:#FFF1EC;font-weight:700}
+.ph .pp em{margin-left:auto;font-style:normal;font-size:19px}
+.ph .sm{margin:0 20px;color:#666;font-size:14px;display:flex;justify-content:space-between;padding:3px 0}
+.ph.c4{background:#F6F1E4;color:#0E2240}
+.ph.c4 .gc{margin:0 20px 14px;padding:20px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #D5CDB5;position:relative}
+.ph.c4 .gc b{display:block;font-size:20px}.ph.c4 .gc span{color:#5a6478;font-size:14px}
+.ph.c4 .gc.on{box-shadow:inset 0 0 0 3px #0E2240;background:#FFFDF6}
+.ph.c4 .gc i{position:absolute;right:16px;top:-11px;background:#D9A441;color:#0E2240;font:700 11px Inter;font-style:normal;padding:4px 10px;border-radius:99px;letter-spacing:.04em}
+.ph.c4 .hl{margin:6px 20px;color:#0E2240;font-weight:600;text-decoration:underline;font-size:14px}
+.ph.c4 .ft{background:#F6F1E4}.ph.c4 .ft button{background:#0E2240}
+.ph.c4 .prog{display:flex;gap:6px;padding:0 20px}.ph.c4 .prog i{flex:1;height:5px;border-radius:3px;background:#D5CDB5}.ph.c4 .prog i.on{background:#0E2240}
+.ph.c4 .sl{margin:60px 30px 8px;height:8px;border-radius:4px;background:#D5CDB5;position:relative}
+.ph.c4 .sl::before{content:"";position:absolute;left:0;width:62%;top:0;bottom:0;border-radius:4px;background:#0E2240}
+.ph.c4 .sl::after{content:"";position:absolute;left:62%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#D9A441;box-shadow:0 0 0 4px #fff,0 2px 8px rgba(0,0,0,.3)}
+.ph.c4 .ends{display:flex;justify-content:space-between;margin:14px 30px;font-weight:700;font-size:15px}
+.ph.c4 .ban{margin:36px 20px 0;padding:14px 16px;border-radius:12px;background:#E3EAF6;color:#0E2240;font-weight:600;font-size:14px}
+.ph.c4 .big2{margin:40px 20px 0;font:800 44px/1.05 Inter;letter-spacing:-.02em}
+</style>
+<script>
+(function(){
+const sb='<div class="sb"><span>9:41</span><span>●●● ▮</span></div>';
+const f=(l,v,rq)=>`<div class="of ${rq?'rq':''}"><label>${l}</label><div>${v}</div></div>`;
+const slots=['2:30 PM','3:00 PM','3:30 PM','4:15 PM'];
+const S={
+c1new:()=>`<div class="ph">${sb}<div class="hd"><span class="bk">‹</span><span>Harbor Family Clinic</span><em>Step 1 of 3</em></div>
+<h4>What brings you in?</h4><div class="chips"><span class="on">Fever / Flu</span><span>Cough</span><span>Rash</span><span>Check-up</span><span>Not sure ?</span></div>
+<h5>Pick a day</h5><div class="chips"><span class="on">Today</span><span>Tomorrow</span><span>Thu</span><span>Fri</span></div>
+<h5>Open times · Dr. Patel</h5><div class="slots">${slots.map((t,i)=>`<span class="${i==0?'on':''}">${t}</span>`).join('')}</div>
+<div class="ft"><button>Continue with 2:30 PM</button></div></div>`,
+c1old:()=>`<div class="ph old">${sb.replace('class="sb"','class="sb" style="background:#fff"')}<div class="oh">Book Appointment</div>
+${f('Full legal name','',1)}${f('Phone number','',1)}${f('Date of birth (MM/DD/YYYY)','',1)}${f('Reason for visit','Select…',1)}${f('Preferred provider','Select…')}${f('Preferred date','mm/dd/yyyy',1)}
+${f('Insurance provider','',1)}${f('Member ID','',1)}${f('Group number','',1)}${f('Policy holder name','',1)}${f('Policy holder DOB','',1)}
+<div class="os">SUBMIT</div><div class="note">All fields marked * are required. Appointments are not confirmed until reviewed by clinic staff within 48 hours.</div></div>`,
+c2new:()=>`<div class="t2"><div class="tb">StockWatch <small>Warehouse 4 · Dock B</small><span class="sy">● Synced 2 min ago</span></div>
+<div class="tier"><h6><span class="sev c">▲ CRITICAL</span> 2 need you now</h6><div class="cards">
+<div class="card"><b>Insulin pens, 5 pack</b><span class="big">0</span><span style="color:#5B6B85">On hand · stock-out in 3 h</span><div class="ac"><span class="b1">Assign Replenishment</span><span class="b2">Flag Backorder</span></div></div>
+<div class="card"><b>Nitrile gloves, M</b><span class="big">12</span><span style="color:#5B6B85">On hand · stock-out today</span><div class="ac"><span class="b1">Assign Replenishment</span><span class="b2">Flag Backorder</span></div></div></div></div>
+<div class="tier"><h6><span class="sev w">◆ WARNING</span> 5 to review today</h6>
+${[['Saline 500 ml','Below reorder point','42 left'],['Syringes 3 ml','Supplier delayed','180 left'],['Bandage rolls','Below reorder point','64 left'],['Face masks','Forecast spike','320 left'],['Alcohol wipes','Below reorder point','75 left']].map(r=>`<div class="row"><b>◆ Warning</b><b>${r[0]}</b><em>${r[1]}</em><em>${r[2]}</em></div>`).join('')}</div>
+<div class="dr">▸ System activity · 12 routine updates</div></div>`,
+c2old:()=>`<div class="t2 old"><div class="oh">Notifications (143)</div>${Array.from({length:15},(_,i)=>`<div class="r"><i style="${i==3?'background:#d33':i==7?'background:#e5a000':''}"></i><span>Item #${4800+i*7} stock level changed — Warehouse 4</span><span>${i*3+2} min ago</span></div>`).join('')}</div>`,
+c3a:()=>`<div class="ph c3">${sb}<div class="hd"><span class="bk">‹</span><span>Casa Lume · Fri night</span><em style="background:#FFE4DC;color:#B93C27">Step 2 of 4</em></div>
+<h4>Who had what?</h4>
+${[['Margherita pizza','16.50','m d'],['Rigatoni','19.25','l'],['Caesar salad','12.00','s l'],['Truffle fries','11.49','m d s l'],['Wine flight','24.50','d s']].map(r=>`<div class="it"><span>${r[0]}</span><span class="who">${r[2].split(' ').map(a=>`<span class="av ${a}">${a.toUpperCase()}</span>`).join('')}</span><span class="pr2">$${r[1]}</span></div>`).join('')}
+<h5>Tap a person, then an item</h5><div class="chips"><span class="on" style="background:#2A1E5C">Maya</span><span>Dev</span><span>Sam</span><span>Lee</span></div>
+<div class="ft"><button style="background:#2A1E5C">Next: tax and tip</button></div></div>`,
+c3b:()=>`<div class="ph c3">${sb}<div class="hd"><span class="bk">‹</span><span>Casa Lume · Fri night</span><em style="background:#FFE4DC;color:#B93C27">Step 4 of 4</em></div>
+<div class="tot"><small>Total with tax and tip</small><b>$106.77</b></div>
+<div class="sm"><span>Subtotal</span><span>$83.74</span></div><div class="sm"><span>Tax</span><span>$6.28</span></div><div class="sm"><span>Tip</span><span>$16.75</span></div>
+<h5>Each person owes</h5>
+${[['m','Maya','17.21'],['d','Dev','28.69'],['s','Sam','27.40'],['l','Lee','33.47']].map(r=>`<div class="pp"><span class="av ${r[0]}" style="margin:0">${r[1][0]}</span>${r[1]}<em>$${r[2]}</em></div>`).join('')}
+<div class="ft"><button style="background:#2A1E5C">Send requests</button></div></div>`,
+c4a:()=>`<div class="ph c4">${sb}<div class="hd"><span class="bk">‹</span><span>Open your account</span><em style="background:#E3EAF6;color:#0E2240">Step 1 of 5</em></div>
+<div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<h4>What are you investing for?</h4>
+<div class="gc on" style="margin-top:20px"><i>MOST POPULAR</i><b>Retirement</b><span>Steady growth over decades</span></div>
+<div class="gc"><b>Buy a home</b><span>A down payment in 3 to 7 years</span></div>
+<div class="gc"><b>Build wealth</b><span>Grow savings with no deadline</span></div>
+<div class="hl">How this works</div><div class="ft"><button>Continue</button></div></div>`,
+c4b:()=>`<div class="ph c4">${sb}<div class="hd"><span class="bk">‹</span><span>Open your account</span><em style="background:#E3EAF6;color:#0E2240">Step 2 of 5</em></div>
+<div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+<h4>How much ups and downs feel okay?</h4><div class="sl"></div><div class="ends"><span>Steadier</span><span>Bolder</span></div>
+<div class="big2">Balanced</div>
+<div class="ban">You can change this anytime.</div><div class="ft"><button>Continue</button></div></div>`
+};
+document.querySelectorAll('[data-screen]').forEach(el=>{el.innerHTML=S[el.dataset.screen]();});
+})();
+</script>
+</body>
+</html>
